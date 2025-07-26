@@ -11,6 +11,8 @@ from django.core.asgi import get_asgi_application
 from PMF.middleware import JwtAuthMiddleware 
 
 
+import utils.transport
+import utils.session
 application = ProtocolTypeRouter({
     "http": get_asgi_application(),
     "websocket": JwtAuthMiddleware(
